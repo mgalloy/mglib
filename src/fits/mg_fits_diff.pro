@@ -139,6 +139,8 @@ function mg_fits_diff_checkkeywords, header1, filename1, $
     endif else begin
       if ((type1 eq 4 || type1 eq 5) && (n_elements(tolerance) gt 0L)) then begin
         values_different = abs(v1 - v2) gt tolerance
+      endif else if (type1 eq 7) then begin
+        values_different = strtrim(v1) ne strtrim(v2)
       endif else values_different = v1 ne v2
     endelse
     if (values_different) then begin
